@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Siz qaysi gulsiz?</title>
+<meta name="claude:search" content="O‘zbekcha shaxsiyat testi. Qiziqishlaringizni tanlaysiz va 20 ta gul orasidan o‘zingizga mosini topasiz. Har bir gul rasmi, tavsifi va moslik foizi bilan chiqadi. Qaysi gulsiz, gul testi, qiziqishlar viktorinasi.">
+
+<style>
+:root{
+  --bg:#f2f4ec;--ink:#1d2a22;--muted:#5b6a60;--card:#fbfcf8;--line:#cdd5c6;--accent:#6b8f5a;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141b16;--ink:#eef2e8;--muted:#9fb0a4;--card:#1c2620;--line:#33423a}}
+:root[data-theme="dark"]{--bg:#141b16;--ink:#eef2e8;--muted:#9fb0a4;--card:#1c2620;--line:#33423a}
+*{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:color-mix(in srgb,var(--accent) 14%,var(--bg));color:var(--ink);font:400 17px/1.55 var(--sans);min-height:100vh;transition:background .6s}
+main{max-width:560px;margin:0 auto;padding:28px 20px 48px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,9vw,48px);letter-spacing:-.02em}
+p{margin:.6em 0}
+.lead{color:var(--muted);max-width:44ch}
+label.name{display:block;margin:26px 0 6px;font-weight:600}
+input[type=text]{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+input:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.group{margin-top:26px}
+.group h3{font-size:20px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-weight:600;font-size:15px;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:background .15s,transform .15s}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:active{transform:scale(.96)}
+.bar{position:sticky;bottom:0;padding:14px 0 10px;margin-top:22px;background:linear-gradient(transparent,color-mix(in srgb,var(--accent) 14%,var(--bg)) 35%)}
+.go{width:100%;font:inherit;font-weight:700;font-size:18px;padding:15px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);cursor:pointer}
+.go:disabled{opacity:.4;cursor:not-allowed}
+.hint{text-align:center;color:var(--muted);font-size:14px;margin:8px 0 0;min-height:1.4em}
+.hidden{display:none}
+.hero{text-align:center}
+.bloom{width:min(78vw,300px);height:auto;margin:6px auto 0;display:block}
+.bloom g.spin{transform-origin:0 0;animation:open 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes open{from{transform:scale(.2) rotate(-60deg);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.bloom g.spin{animation:none}body{transition:none}}
+.pct{display:inline-block;margin-top:10px;font-weight:600;padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--accent) 28%,var(--card))}
+.hero h2{font-size:clamp(34px,10vw,52px);margin-top:12px}
+.sci{font-style:italic;color:var(--muted);margin:4px 0 0}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+.card h3{font-size:20px;margin-bottom:6px}
+.why{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.why span{font-size:14px;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--accent) 25%,var(--card))}
+.runners{display:grid;gap:10px;margin-top:10px}
+.run{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px}
+.run svg{width:46px;height:46px;flex:none}
+.run b{font-family:var(--serif);font-size:19px}
+.run small{display:block;color:var(--muted)}
+.run em{margin-left:auto;font-style:normal;font-weight:600}
+.again{margin-top:22px;width:100%;font:inherit;font-weight:700;padding:14px;border-radius:12px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<section id="quiz">
+  <h1>Siz qaysi gulsiz?</h1>
+  <p class="lead">Yoqtirgan kamida uchta mashg‘ulotingizni tanlang. Dunyodagi eng mos gulni biz topamiz.</p>
+  <label class="name" for="nm">Ismingiz (ixtiyoriy)</label>
+  <input id="nm" type="text" maxlength="30" autocomplete="given-name" placeholder="masalan, Dilnoza">
+  <div id="groups"></div>
+  <div class="bar">
+    <button class="go" id="go" disabled>Gulimni top</button>
+    <p class="hint" id="hint">Kamida 3 ta qiziqish tanlang</p>
+    <button type="button" class="again" id="sh1" style="margin-top:10px">Havolani do‘stlarga yuborish</button>
+  </div>
+</section>
+<section id="result" class="hidden" aria-live="polite"></section>
+</main>
+<script>
+var GROUPS=[
+ ["Mind",["Reading","Writing","Science","History","Technology","Gaming"]],
+ ["Creative",["Art","Music","Photography","Fashion","Movies","Dancing"]],
+ ["Outdoors & body",["Travel","Hiking","Gardening","Sports","Animals"]],
+ ["Heart & home",["Cooking","Meditation","Volunteering"]]
+];
+var FLOWERS=[
+ {id:"sunflower",name:"Sunflower",sci:"Helianthus annuus",n:18,len:78,w:15,shape:"point",c1:"#f2b705",c2:"#e08a00",ctr:"#5a3a1a",layers:2,
+  tags:["Sports","Travel","Hiking","Cooking","Animals","Volunteering"],
+  text:"Warm, energetic and impossible to miss. Like a sunflower, you turn toward the light and bring other people with you. You’re happiest in motion, in open air, and in good company."},
+ {id:"lotus",name:"Lotus",sci:"Nelumbo nucifera",n:12,len:76,w:20,shape:"point",c1:"#f4b6cf",c2:"#e68bb4",ctr:"#f2c94c",layers:2,
+  tags:["Meditation","Reading","Writing","History","Art","Science"],
+  text:"Calm on the surface and deep underneath. A lotus rises clean out of muddy water, and you have the same quiet patience: you think things through and keep your balance."},
+ {id:"rose",name:"Rose",sci:"Rosa",n:10,len:72,w:30,shape:"round",c1:"#d6335a",c2:"#a81e44",ctr:"#7a1230",layers:3,
+  tags:["Fashion","Movies","Dancing","Music","Cooking","Art"],
+  text:"Expressive, stylish and full of feeling. You care about beauty and about the people you love, and you have the presence to make any room feel like an occasion."},
+ {id:"lavender",name:"Lavender",sci:"Lavandula",n:16,len:70,w:9,shape:"point",c1:"#9b86d6",c2:"#7a63c4",ctr:"#5b46a0",layers:2,
+  tags:["Gardening","Meditation","Reading","Cooking","Writing","Animals"],
+  text:"Soothing and quietly useful. You’re the friend people go to for calm, and you’re at your best with slow mornings, small rituals and something good simmering."},
+ {id:"orchid",name:"Orchid",sci:"Phalaenopsis",n:5,len:74,w:32,shape:"round",c1:"#ede0f7",c2:"#b25fc7",ctr:"#e0449a",layers:2,
+  tags:["Photography","Fashion","Art","Technology","Science","Travel"],
+  text:"Refined, curious and a little rare. You notice details others miss and you like things done with precision, whether that’s a photo, a design or an idea."},
+ {id:"cherry",name:"Cherry blossom",sci:"Prunus serrulata",n:5,len:68,w:30,shape:"round",c1:"#ffd3df",c2:"#ffb3c8",ctr:"#d9467a",layers:2,
+  tags:["Travel","Photography","History","Art","Music","Meditation"],
+  text:"Gentle, thoughtful and tuned to the moment. You see how short and precious good days are, so you collect them: trips, songs, pictures and stories."},
+ {id:"daisy",name:"Daisy",sci:"Bellis perennis",n:24,len:70,w:8,shape:"round",c1:"#ffffff",c2:"#f1f1f1",ctr:"#f5c400",layers:2,
+  tags:["Gardening","Volunteering","Animals","Hiking","Cooking","Gaming"],
+  text:"Cheerful, honest and easy to be around. You’re at home anywhere, you make friends fast and you stay loyal, and you find joy in simple things."},
+ {id:"iris",name:"Iris",sci:"Iris germanica",n:6,len:76,w:26,shape:"round",c1:"#4b5fd1",c2:"#2f3ea0",ctr:"#f0c23a",layers:2,
+  tags:["Writing","Music","Film","Movies","Reading","Technology","Gaming"],
+  text:"Imaginative and a bit of a messenger. You have a lot to say and original ways to say it, through words, sound or stories that other people carry with them."},
+ {id:"dahlia",name:"Dahlia",sci:"Dahlia pinnata",n:26,len:74,w:13,shape:"point",c1:"#ff7a45",c2:"#d4381f",ctr:"#8d1f12",layers:3,
+  tags:["Dancing","Sports","Gaming","Music","Fashion","Technology"],
+  text:"Bold, layered and full of energy. You like a challenge, you commit completely, and there’s always more going on in you than people first see."},
+ {id:"poppy",name:"Poppy",sci:"Papaver rhoeas",n:4,len:72,w:38,shape:"round",c1:"#e63a24",c2:"#c42a17",ctr:"#2a1a14",layers:2,
+  tags:["History","Volunteering","Hiking","Science","Sports","Writing"],
+  text:"Free-spirited and resilient. Poppies come up where nothing else will, and you’re the same: independent, hardy, and drawn to causes and places that matter."}
+];
+var UZ={
+ sunflower:["Kungaboqar","Issiq, baquvvat va hammaning e’tiborini tortadigan. Kungaboqar kabi siz ham nurga intilasiz va atrofingizdagilarni ham o‘zingiz bilan olib ketasiz. Harakatda, ochiq havoda va yaxshi davrada o‘zingizni eng yaxshi his qilasiz."],
+ lotus:["Nilufar","Tashqaridan sokin, ichidan chuqur. Nilufar loyqa suvdan toza bo‘lib chiqadi, sizda ham shunday sabr bor: har narsani o‘ylab ko‘rasiz va muvozanatni saqlay olasiz."],
+ rose:["Atirgul","Ta’sirchan, did bilan yashaydigan va tuyg‘ularga boy. Siz go‘zallikni ham, yaqinlaringizni ham qadrlaysiz, har qanday xonani bayramga aylantira olasiz."],
+ lavender:["Lavanda","Taskin beruvchi va jimgina foydali. Odamlar tinchlik uchun sizning oldingizga keladi. Sekin tong, kichik odatlar va qaynayotgan yaxshi taom sizga juda mos."],
+ orchid:["Orkideya","Nafis, qiziquvchan va ozgina nodir. Boshqalar sezmaydigan mayda narsalarni ko‘rasiz va ishni aniq qilishni yoqtirasiz: surat bo‘ladimi, dizayn yoki g‘oya."],
+ cherry:["Gilos guli (sakura)","Muloyim, mulohazali va lahzani his qiladigan. Yaxshi kunlarning qisqa va qimmatli ekanini bilasiz, shuning uchun ularni yig‘asiz: sayohatlar, qo‘shiqlar, suratlar va hikoyalar."],
+ daisy:["Moychechak","Quvnoq, samimiy va yonida bo‘lish oson. Siz hamma joyda o‘zingizni uydagidek his qilasiz, tez do‘st orttirasiz, sadoqatli qolasiz va oddiy narsalardan quvona olasiz."],
+ iris:["Savsar","Xayolparast va xabarchi ruh. Aytadigan gapingiz ko‘p va buni o‘ziga xos usulda qilasiz: so‘z, musiqa yoki boshqalar yodida saqlab yuradigan hikoyalar bilan."],
+ dahlia:["Georgin","Dadil, ko‘p qatlamli va quvvatga to‘la. Siz sinovlarni yoqtirasiz, ishga butunlay berilasiz va ichingizda odamlar birinchi qarashda ko‘rganidan ko‘proq narsa bor."],
+ poppy:["Lolaqizg‘aldoq","Erkin ruhli va chidamli. Lolaqizg‘aldoq boshqa hech narsa o‘smaydigan joyda unadi, siz ham shunday: mustaqil, qat’iyatli va muhim maqsadlar hamda joylarga intilasiz."]};
+GROUPS=[["Aql",["Kitob o‘qish","Yozish","Fan","Tarix","Texnologiya","Dasturlash","O‘yinlar","Shaxmat"]],["Ijod",["San’at","Rasm chizish","Musiqa","Qo‘shiq aytish","Fotografiya","Moda","Kinolar","Raqs"]],["Tabiat va harakat",["Sayohat","Tog‘ sayri","Bog‘dorchilik","Sport","Fitnes","Velosiped","Baliq ovi","Hayvonlar"]],["Qalb va uy",["Oshpazlik","Meditatsiya","Yoga","Ko‘ngillilik","Do‘stlar bilan vaqt","Qo‘l mehnati"]]];
+var OT={"sunflower": ["Sport", "Sayohat", "Tog‘ sayri", "Oshpazlik", "Hayvonlar", "Ko‘ngillilik", "Velosiped"], "lotus": ["Meditatsiya", "Kitob o‘qish", "Yozish", "Tarix", "San’at", "Fan", "Yoga"], "rose": ["Moda", "Kinolar", "Raqs", "Musiqa", "Oshpazlik", "San’at", "Qo‘shiq aytish"], "lavender": ["Bog‘dorchilik", "Meditatsiya", "Kitob o‘qish", "Oshpazlik", "Yozish", "Yoga"], "orchid": ["Fotografiya", "Moda", "San’at", "Texnologiya", "Fan", "Dasturlash", "Rasm chizish"], "cherry": ["Sayohat", "Fotografiya", "Tarix", "San’at", "Musiqa", "Meditatsiya"], "daisy": ["Bog‘dorchilik", "Ko‘ngillilik", "Hayvonlar", "Tog‘ sayri", "Oshpazlik", "O‘yinlar", "Do‘stlar bilan vaqt"], "iris": ["Yozish", "Musiqa", "Kinolar", "Kitob o‘qish", "Texnologiya", "O‘yinlar", "Qo‘shiq aytish"], "dahlia": ["Raqs", "Sport", "O‘yinlar", "Musiqa", "Moda", "Texnologiya", "Fitnes"], "poppy": ["Tarix", "Ko‘ngillilik", "Tog‘ sayri", "Fan", "Sport", "Yozish", "Baliq ovi"]};
+FLOWERS.forEach(function(f){f.name=UZ[f.id][0];f.text=UZ[f.id][1];f.tags=OT[f.id]});
+FLOWERS=FLOWERS.concat([{id:"tulip",name:"Lola",sci:"Tulipa gesneriana",n:6,len:70,w:22,shape:"round",c1:"#ff4f6d",c2:"#e0264a",ctr:"#f6d34a",layers:2,tags:"Sport|Velosiped|Do‘stlar bilan vaqt|Sayohat|Kinolar|Fitnes".split("|"),text:"Yorqin, ochiq ko‘ngil va bahorning birinchi xabarchisi. Siz yangi boshlanishlarni yaxshi ko‘rasiz va odamlarga energiya ulashasiz."},
+ {id:"jasmine",name:"Yasmin",sci:"Jasminum officinale",n:5,len:58,w:16,shape:"point",c1:"#ffffff",c2:"#f4f1e6",ctr:"#e8d98a",layers:2,tags:"Oshpazlik|Yoga|Meditatsiya|Kitob o‘qish|Qo‘l mehnati|Qo‘shiq aytish".split("|"),text:"Xushbo‘y, yumshoq va jozibali. Siz shovqin qilmasdan ham o‘zingizni sezdira olasiz, yoningizda odamlar tinchlanadi."},
+ {id:"peony",name:"Pion",sci:"Paeonia lactiflora",n:14,len:66,w:26,shape:"round",c1:"#f7a8c4",c2:"#ee7fa6",ctr:"#f2c94c",layers:3,tags:"Moda|Raqs|San’at|Rasm chizish|Do‘stlar bilan vaqt|Fotografiya".split("|"),text:"Serhasham, mehribon va bayramona. Siz go‘zallikka vaqt ajratasiz va yaqinlaringiz uchun katta ishlar qilishdan qo‘rqmaysiz."},
+ {id:"narcissus",name:"Nargis",sci:"Narcissus tazetta",n:6,len:52,w:22,shape:"round",c1:"#fff7c2",c2:"#ffd23f",ctr:"#f08a00",layers:2,tags:"Fotografiya|Kinolar|Moda|Qo‘shiq aytish|Musiqa|Yozish".split("|"),text:"O‘ziga ishongan, nafis va ijodkor. Siz o‘z uslubingizni topgansiz va sahnada ham, hayotda ham ko‘zga tashlanasiz."},
+ {id:"violet",name:"Binafsha",sci:"Viola odorata",n:5,len:50,w:24,shape:"round",c1:"#8a5fd0",c2:"#6a3fb0",ctr:"#f5e26a",layers:2,tags:"Kitob o‘qish|Yozish|Rasm chizish|Shaxmat|Fan|Qo‘l mehnati".split("|"),text:"Kamtar, sezgir va ichki dunyosi boy. Siz shov-shuvni emas, mazmunni qidirasiz va mayda narsalarda go‘zallikni ko‘rasiz."},
+ {id:"chrysanthemum",name:"Xrizantema",sci:"Chrysanthemum morifolium",n:34,len:64,w:7,shape:"point",c1:"#f7c548",c2:"#e6962b",ctr:"#9a5b12",layers:3,tags:"Tarix|Bog‘dorchilik|Shaxmat|Meditatsiya|Kitob o‘qish|Qo‘l mehnati".split("|"),text:"Sabrli, an’anaga hurmatli va chuqur o‘ylaydigan. Sizda kuz kabi sokin kuch bor: shoshmaysiz, lekin ishni oxiriga yetkazasiz."},
+ {id:"marigold",name:"Qadifa",sci:"Tagetes erecta",n:20,len:56,w:14,shape:"round",c1:"#ff9f1c",c2:"#e36b00",ctr:"#8a3b00",layers:3,tags:"Baliq ovi|Bog‘dorchilik|Hayvonlar|Ko‘ngillilik|Oshpazlik|Do‘stlar bilan vaqt".split("|"),text:"Samimiy, chidamli va hamma joyda foydali. Siz oddiy hayotni yaxshi ko‘rasiz va atrofingizga iliqlik olib kirasiz."},
+ {id:"carnation",name:"Chinnigul",sci:"Dianthus caryophyllus",n:16,len:60,w:15,shape:"round",c1:"#ec4b6b",c2:"#c42a4a",ctr:"#7a1230",layers:3,tags:"Qo‘shiq aytish|Raqs|Musiqa|Ko‘ngillilik|Do‘stlar bilan vaqt|Sport".split("|"),text:"Mehribon, sodiq va his-tuyg‘uga boy. Siz do‘stlikni qadrlaysiz va kerak payti yonida bo‘lasiz."},
+ {id:"magnolia",name:"Magnoliya",sci:"Magnolia grandiflora",n:9,len:72,w:24,shape:"round",c1:"#fbeee6",c2:"#f0cdd6",ctr:"#d7c06a",layers:2,tags:"Sayohat|Tarix|San’at|Fotografiya|Kinolar|Dasturlash".split("|"),text:"Mag‘rur, bardoshli va zamonaviy. Siz qadimiy ildizga ega, ammo doim yangilikka ochiq insonsiz."},
+ {id:"hyacinth",name:"Sumbul",sci:"Hyacinthus orientalis",n:14,len:40,w:10,shape:"point",c1:"#6c8cff",c2:"#4a62d9",ctr:"#2c3a9a",layers:2,tags:"Shaxmat|Dasturlash|Texnologiya|O‘yinlar|Fan|Fitnes".split("|"),text:"Tartibli, aqlli va diqqatli. Siz murakkab narsalarni bosqichma-bosqich hal qilishni yoqtirasiz va natijaga erishasiz."}]);
+var picked={};
+var qs=function(s){return document.querySelector(s)};
+function petal(len,w,shape){
+  if(shape==="point")return "M0 0C"+(-w)+" "+(-len*.35)+" "+(-w*.5)+" "+(-len*.85)+" 0 "+(-len)+"C"+(w*.5)+" "+(-len*.85)+" "+w+" "+(-len*.35)+" 0 0Z";
+  return "M0 0C"+(-w*1.1)+" "+(-len*.2)+" "+(-w*1.3)+" "+(-len*.95)+" 0 "+(-len)+"C"+(w*1.3)+" "+(-len*.95)+" "+(w*1.1)+" "+(-len*.2)+" 0 0Z";
+}
+function bloom(f,cls){
+  var s='<svg class="'+(cls||"")+'" viewBox="-100 -100 200 200" role="img" aria-label="'+f.name+'"><g class="spin">';
+  for(var l=0;l<f.layers;l++){
+    var k=1-l*.3, col=(l%2===0)?f.c1:f.c2, off=l*(180/f.n);
+    for(var i=0;i<f.n;i++){
+      var a=(360/f.n)*i+off;
+      s+='<path d="'+petal(f.len*k,f.w*k,f.shape)+'" fill="'+col+'" stroke="rgba(0,0,0,.18)" stroke-width="1" transform="rotate('+a.toFixed(1)+')"/>';
+    }
+  }
+  s+='<circle r="'+(f.n>12?16:11)+'" fill="'+f.ctr+'"/></g></svg>';
+  return s;
+}
+function build(){
+  var h="";
+  GROUPS.forEach(function(g){
+    h+='<div class="group"><h3>'+g[0]+'</h3><div class="chips">';
+    g[1].forEach(function(t){h+='<button type="button" class="chip" aria-pressed="false" data-t="'+t+'">'+t+'</button>'});
+    h+='</div></div>';
+  });
+  qs("#groups").innerHTML=h;
+}
+function refresh(){
+  var n=Object.keys(picked).length;
+  qs("#go").disabled=n<3;
+  qs("#hint").textContent=n<3?"Yana "+(3-n)+" ta tanlang":n+" ta tanlandi. Tayyor!";
+}
+function hash(str){var x=0;for(var i=0;i<str.length;i++){x=(x*31+str.charCodeAt(i))>>>0}return x}
+function match(){
+  var sel=Object.keys(picked), seed=sel.slice().sort().join("|");
+  var scored=FLOWERS.map(function(f){
+    var hits=sel.filter(function(t){return f.tags.indexOf(t)>-1});
+    var tie=(hash(seed+f.id)%100)/1000;
+    return {f:f,hits:hits,score:hits.length+tie};
+  }).sort(function(a,b){return b.score-a.score});
+  return {sel:sel,list:scored};
+}
+function pct(m,i){
+  var best=Math.max(1,m.list[0].hits.length);
+  var base=Math.round(62+38*(m.list[i].hits.length/Math.max(best,m.sel.length*0.6)));
+  return Math.min(i===0?99:96,Math.max(40,base-(i===0?0:3*i)))+"%";
+}
+function show(){
+  var m=match(), top=m.list[0], f=top.f, nm=qs("#nm").value.trim();
+  document.documentElement.style.setProperty("--accent",f.c1==="#ffffff"?f.ctr:f.c1);
+  var why=top.hits.length?top.hits:m.sel.slice(0,3);
+  var h='<div class="hero"><p class="lead" style="margin:0 auto">'+(nm?esc(nm)+", sizning gulingiz":"Sizning gulingiz")+':</p>'
+   +bloom(f,"bloom")+'<h2>'+f.name+'</h2><p class="sci">'+f.sci+'</p><span class="pct">'+pct(m,0)+' mos</span></div>'
+   +'<div class="card"><h3>Nega aynan shu gul</h3><p>'+f.text+'</p><div class="why">'
+   +why.map(function(t){return "<span>"+t+"</span>"}).join("")+'</div></div>'
+   +'<h3 style="margin-top:26px;font-size:20px">Yaqin variantlar</h3><div class="runners">';
+  for(var i=1;i<3;i++){
+    var r=m.list[i];
+    h+='<div class="run">'+bloom(r.f,"")+'<div><b>'+r.f.name+'</b><small>'+r.f.sci+'</small></div><em>'+pct(m,i)+'</em></div>';
+  }
+  h+='</div><button class="go" id="sh2" style="margin-top:22px">Natijani do‘stlarga yuborish</button><button class="again" id="again">Boshqa qiziqishlarni tanlash</button>';
+  qs("#result").innerHTML=h;
+  qs("#quiz").classList.add("hidden");qs("#result").classList.remove("hidden");
+  window.scrollTo(0,0);
+  qs("#sh2").onclick=function(){share("Mening gulim — "+f.name+"! Siz qaysi gulsiz? Sinab ko‘ring:")};
+  qs("#again").onclick=function(){
+    qs("#result").classList.add("hidden");qs("#quiz").classList.remove("hidden");
+    document.documentElement.style.setProperty("--accent","#6b8f5a");window.scrollTo(0,0);
+  };
+}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+build();refresh();
+qs("#groups").addEventListener("click",function(e){
+  var b=e.target.closest(".chip");if(!b)return;
+  var t=b.dataset.t,on=b.getAttribute("aria-pressed")==="true";
+  b.setAttribute("aria-pressed",on?"false":"true");
+  if(on)delete picked[t];else picked[t]=1;
+  refresh();
+});
+var LINK=window.location.href;
+function share(txt){
+  var localFile = window.location.protocol === "file:";
+  var shareUrl = localFile ? "" : LINK;
+  var fallback=function(){
+    var message = txt + (shareUrl ? " " + shareUrl : "");
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(message).then(function(){
+        qs("#hint").textContent="Matn nusxalandi. Do‘stlaringizga yuboring.";
+      }).catch(function(){
+        window.open("https://t.me/share/url?url="+encodeURIComponent(shareUrl)+"&text="+encodeURIComponent(txt),"_blank");
+      });
+    } else {
+      window.open("https://t.me/share/url?url="+encodeURIComponent(shareUrl)+"&text="+encodeURIComponent(txt),"_blank");
+    }
+  };
+  if(navigator.share){
+    navigator.share({title:"Siz qaysi gulsiz?",text:txt,url:shareUrl || undefined})
+      .catch(function(e){if(e&&e.name!=="AbortError")fallback()});
+  } else { fallback(); }
+}
+qs("#sh1").onclick=function(){share("Siz qaysi gulsiz? Qiziqishlaringizni tanlang, mos gulni topamiz:")};
+qs("#go").onclick=show;
+</script>
+</body>
+</html>
